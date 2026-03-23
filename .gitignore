@@ -1,0 +1,23 @@
+# R session files
+.Rhistory
+.RData
+.Rproj.user
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*~
+\#*\#
+.\#*
+
+# EnvCpt fork (has its own repo - see PR #17)
+EnvCpt/
+
+# arcpt package (has its own repo at github.com/atharv-1511/arcpt)
+arcpt/
