@@ -71,11 +71,11 @@ GCR-GSoC-2026/
 │
 ├── EnvCpt/                      # Medium Test: Forked EnvCpt with new tests
 │   └── tests/testthat/
-│       └── test-cptreg.R        # 44 new tests added (PR #17)
+│       └── test-cptreg.R        # 118 comprehensive tests (PR #17)
 │
 ├── arcpt/                       # Hard Test: Complete R package
 │   ├── R/                       # Package source code
-│   ├── tests/                   # Test suite
+│   ├── tests/                   # 52 comprehensive tests
 │   ├── man/                     # Documentation
 │   └── .github/workflows/       # CI/CD configuration
 │
@@ -127,16 +127,20 @@ Results:
 Link: https://github.com/rkillick/EnvCpt/pull/17
 
 Key accomplishments:
-- Added `test-cptreg.R` with 44 comprehensive tests
+- Added `test-cptreg.R` with **118 comprehensive tests**
 - Covered previously untested functions: `cpt.reg()`, `check_data()`, `ChangepointRegression()`
-- Tested error handling, edge cases, and various parameter combinations
+- Tested `CptReg_AMOC_Normal()`, `CptReg_PELT_Normal()` internal functions
+- Full coverage of `BIC.envcpt()`, `AICweights()`, `plot.envcpt()`
 - Found and documented a typo in source code ("penelty" vs "penalty")
 
 Coverage areas:
-- Input validation (18 tests)
-- Method functionality (8 tests)
-- Helper function testing (12 tests)
-- S3 method testing (6 tests)
+- Input validation (25+ tests)
+- AR(1), AR(2), and Trend model testing (15+ tests)
+- Penalty variations: MBIC, BIC, SIC, AIC, Hannan-Quinn, Manual (12+ tests)
+- Shape parameter tests (estimated vs fixed variance) (8+ tests)
+- Internal function coverage (20+ tests)
+- envcpt integration tests (15+ tests)
+- Numerical stability and data size robustness (20+ tests)
 
 ### Hard Test
 
@@ -150,12 +154,19 @@ Key accomplishments:
 - Created `ar_cpt()` function for AR(1)/AR(2) changepoint detection
 - Supports optional trend components
 - Implements PELT and AMOC methods
-- Multiple penalty options (MBIC, BIC, SIC, AIC)
+- Multiple penalty options (MBIC, BIC, SIC, AIC, Hannan-Quinn, Manual)
 - Comprehensive input validation with informative error messages
-- S3 methods: print, summary, plot, coef
-- 30+ tests with testthat
+- S3 methods: print, summary, plot, coef, cpts.arcpt, ncpts.arcpt
+- **52 comprehensive tests** with testthat
 - GitHub Actions for R-CMD-check across multiple platforms
 - Code coverage integration with codecov
+
+Test coverage includes:
+- Input validation (10+ tests)
+- AR(1) and AR(2) functionality (15+ tests)
+- All penalty and method variations (10+ tests)
+- S3 methods verification (6+ tests)
+- Edge cases and numerical stability (10+ tests)
 
 ---
 
