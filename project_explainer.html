@@ -317,7 +317,7 @@
     <header>
         <h1>Generalized Changepoint Regression</h1>
         <p class="subtitle">Google Summer of Code 2026 - R Project</p>
-        <span class="badge">Mentors: Rebecca Killick & Colin Gallagher</span>
+        <span class="badge">My mentors: Rebecca Killick & Colin Gallagher</span>
     </header>
 
     <div class="container">
@@ -345,19 +345,19 @@
 
             <div class="concept-grid">
                 <div class="concept-card">
-                    <h4><span class="icon">📈</span> Change in Mean</h4>
+                    <h4>Change in Mean</h4>
                     <p>The average value jumps. Example: A website's daily visitors suddenly increase after a viral post.</p>
                 </div>
                 <div class="concept-card">
-                    <h4><span class="icon">📊</span> Change in Variance</h4>
+                    <h4>Change in Variance</h4>
                     <p>The data becomes more or less variable. Example: Stock prices becoming more volatile during a crisis.</p>
                 </div>
                 <div class="concept-card">
-                    <h4><span class="icon">📉</span> Change in Trend</h4>
+                    <h4>Change in Trend</h4>
                     <p>The direction changes. Example: Sales were increasing, now they're decreasing.</p>
                 </div>
                 <div class="concept-card">
-                    <h4><span class="icon">🔄</span> Change in Correlation</h4>
+                    <h4>Change in Correlation</h4>
                     <p>Relationships between variables change. Example: Two stocks that moved together now move independently.</p>
                 </div>
             </div>
@@ -422,7 +422,7 @@ Value
             </div>
 
             <div class="highlight-box green">
-                <strong>Key Insight:</strong> In R, regression models are specified using <em>formula syntax</em> like <code>y ~ x1 + x2</code>. This is the <code>lm()</code> style that the project mentions. Understanding this is crucial!
+                <strong>Key Insight:</strong> In R, regression models are specified using <em>formula syntax</em> like <code>y ~ x1 + x2</code>. This is the <code>lm()</code> style that I will use in my implementation. Understanding this is crucial for my project.
             </div>
         </section>
 
@@ -456,7 +456,7 @@ Y (Sales)
                     <li><strong>Traditional changepoint:</strong> "The mean changed from 10 to 20"</li>
                     <li><strong>Changepoint regression:</strong> "The effect of advertising on sales changed from 0.5 to 3.0"</li>
                 </ul>
-                This is much more powerful for understanding <em>why</em> things changed!
+                I use this because it is much more powerful for understanding <em>why</em> things changed.
             </div>
 
             <h3>Example: Climate Data</h3>
@@ -533,11 +533,11 @@ Some coefficients are fixed globally, others change per segment!
         <section id="the-innovation">
             <h2>5. The Innovation: Fixed vs Changing Covariates</h2>
 
-            <p>The mentors have developed a new approach that allows users to specify:</p>
+            <p>My mentors have developed a new approach that allows me to specify:</p>
 
             <div class="concept-grid">
                 <div class="concept-card" style="border: 2px solid #10b981;">
-                    <h4 style="color: #10b981;"><span class="icon">🔒</span> Fixed Covariates</h4>
+                    <h4 style="color: #10b981;">Fixed Covariates</h4>
                     <p>Variables whose effect stays constant throughout the entire time series.</p>
                     <p><strong>Examples:</strong></p>
                     <ul>
@@ -547,7 +547,7 @@ Some coefficients are fixed globally, others change per segment!
                     </ul>
                 </div>
                 <div class="concept-card" style="border: 2px solid #f59e0b;">
-                    <h4 style="color: #f59e0b;"><span class="icon">🔄</span> Changing Covariates</h4>
+                    <h4 style="color: #f59e0b;">Changing Covariates</h4>
                     <p>Variables whose effect can change at each changepoint.</p>
                     <p><strong>Examples:</strong></p>
                     <ul>
@@ -558,7 +558,7 @@ Some coefficients are fixed globally, others change per segment!
                 </div>
             </div>
 
-            <h3>How the User Interface Might Look</h3>
+            <h3>How My Interface Looks</h3>
             <div class="visual-example">
 <span style="color: #94a3b8;"># Current packages (limited):</span>
 result <- changepoint_regression(
@@ -579,7 +579,7 @@ plot(result)     <span style="color: #6ee7b8;"># Visualize changepoints and mode
             </div>
 
             <div class="highlight-box green">
-                <strong>This is the core innovation:</strong> A flexible interface where practitioners can encode their domain knowledge about which relationships are stable vs. dynamic!
+                <strong>This is my core innovation:</strong> A flexible interface where I can encode domain knowledge about which relationships are stable vs. dynamic.
             </div>
         </section>
 
@@ -637,22 +637,22 @@ plot(result)     <span style="color: #6ee7b8;"># Visualize changepoints and mode
             </table>
 
             <div class="highlight-box">
-                <strong>Gap to Fill:</strong> None of these packages allow fixed + changing covariates in a flexible, user-friendly way. That's exactly what this GSoC project will create!
+                <strong>Gap I am filling:</strong> None of these packages allow fixed + changing covariates in a flexible, user-friendly way. That is exactly what I am building in this GSoC project.
             </div>
         </section>
 
         <!-- Section 7: Project Goals -->
         <section id="project-goals">
-            <h2>7. What You'll Build</h2>
+            <h2>7. What I Will Build</h2>
 
             <div class="timeline">
                 <div class="timeline-item">
                     <h4>Phase 1: Core Algorithm</h4>
-                    <p>Take the mentors' prototype code (currently hardcoded for specific models) and generalize it to accept any regression formula.</p>
+                    <p>I will take my mentors' prototype code (currently hardcoded for specific models) and generalize it to accept any regression formula.</p>
                 </div>
                 <div class="timeline-item">
                     <h4>Phase 2: Generic Interface</h4>
-                    <p>Create a main function (e.g., <code>gcpr()</code>) that accepts:</p>
+                    <p>I will create a main function (e.g., <code>gcpr()</code>) that accepts:</p>
                     <ul>
                         <li>Fixed covariates formula</li>
                         <li>Changing covariates formula</li>
@@ -661,7 +661,7 @@ plot(result)     <span style="color: #6ee7b8;"># Visualize changepoints and mode
                 </div>
                 <div class="timeline-item">
                     <h4>Phase 3: S3 Methods</h4>
-                    <p>Implement standard R methods:</p>
+                    <p>I will implement standard R methods:</p>
                     <ul>
                         <li><code>print.gcpr()</code> - Display results</li>
                         <li><code>summary.gcpr()</code> - Detailed statistics</li>
@@ -673,7 +673,7 @@ plot(result)     <span style="color: #6ee7b8;"># Visualize changepoints and mode
                 </div>
                 <div class="timeline-item">
                     <h4>Phase 4: R Package</h4>
-                    <p>Bundle everything into a proper R package:</p>
+                    <p>I will bundle everything into a proper R package:</p>
                     <ul>
                         <li>DESCRIPTION, NAMESPACE files</li>
                         <li>Documentation (roxygen2)</li>
@@ -684,7 +684,7 @@ plot(result)     <span style="color: #6ee7b8;"># Visualize changepoints and mode
                 </div>
                 <div class="timeline-item">
                     <h4>Phase 5: CRAN Submission</h4>
-                    <p>Polish for CRAN:</p>
+                    <p>I will polish the package for CRAN:</p>
                     <ul>
                         <li>Pass R CMD check with no errors/warnings</li>
                         <li>Comprehensive documentation</li>
@@ -693,7 +693,7 @@ plot(result)     <span style="color: #6ee7b8;"># Visualize changepoints and mode
                 </div>
                 <div class="timeline-item">
                     <h4>Stretch Goals</h4>
-                    <p>If time allows:</p>
+                    <p>If time allows, I will also add:</p>
                     <ul>
                         <li>Mixed effects models support</li>
                         <li>Non-parametric regression</li>
@@ -725,7 +725,7 @@ For each candidate changepoint τ:
     cost = fit_model(data[1:τ]) + fit_model(data[τ+1:n])
     <span style="color: #6ee7b7;">↑ Each segment fitted independently!</span>
 
-<span style="color: #94a3b8;">New Approach (this project):</span>
+<span style="color: #94a3b8;">New Approach (my project):</span>
 For each candidate changepoint τ:
     cost = fit_joint_model(
         data = all_data,
@@ -772,54 +772,54 @@ allowing changing coefficients to vary by segment.</span>
 
             <div class="concept-grid">
                 <div class="concept-card">
-                    <h4><span class="icon">💰</span> Finance</h4>
+                    <h4>Finance</h4>
                     <p>Detect when market relationships change (regime switches) while accounting for fixed seasonal patterns in trading.</p>
                 </div>
                 <div class="concept-card">
-                    <h4><span class="icon">🌡️</span> Climate Science</h4>
+                    <h4>Climate Science</h4>
                     <p>Identify when climate sensitivity changed while keeping known physical relationships fixed.</p>
                 </div>
                 <div class="concept-card">
-                    <h4><span class="icon">🏥</span> Healthcare</h4>
+                    <h4>Healthcare</h4>
                     <p>Detect treatment effect changes while accounting for fixed patient demographics.</p>
                 </div>
                 <div class="concept-card">
-                    <h4><span class="icon">📱</span> Tech/Marketing</h4>
+                    <h4>Tech/Marketing</h4>
                     <p>Identify when ad effectiveness changed while keeping day-of-week effects fixed.</p>
                 </div>
                 <div class="concept-card">
-                    <h4><span class="icon">🏭</span> Manufacturing</h4>
+                    <h4>Manufacturing</h4>
                     <p>Detect process changes while accounting for fixed machine characteristics.</p>
                 </div>
                 <div class="concept-card">
-                    <h4><span class="icon">🔬</span> Research</h4>
+                    <h4>Research</h4>
                     <p>Find when experimental effects changed while controlling for fixed laboratory conditions.</p>
                 </div>
             </div>
 
             <div class="highlight-box green">
-                <strong>Impact Statement (from mentors):</strong> "This package will fill a gap that practitioners have been requesting for years. We see it being a valuable contribution to the community."
+                <strong>Impact Statement from my mentors:</strong> "This package will fill a gap that practitioners have been requesting for years. We see it being a valuable contribution to the community."
             </div>
         </section>
 
         <!-- Summary Section -->
         <section>
-            <h2>Summary: Your Mission</h2>
+            <h2>Summary: My Mission</h2>
 
             <ol>
-                <li><strong>Understand the gap:</strong> Current packages force all coefficients to change together</li>
-                <li><strong>Build the solution:</strong> A package that allows fixed + changing covariates</li>
-                <li><strong>Make it usable:</strong> Clean interface, good documentation, standard R methods</li>
-                <li><strong>Publish to CRAN:</strong> Share with the world!</li>
+                <li><strong>I understand the gap:</strong> Current packages force all coefficients to change together</li>
+                <li><strong>I build the solution:</strong> A package that allows fixed + changing covariates</li>
+                <li><strong>I make it usable:</strong> Clean interface, good documentation, standard R methods</li>
+                <li><strong>I publish to CRAN:</strong> Share it with the community</li>
             </ol>
 
             <div class="highlight-box">
-                <strong>Next Steps:</strong>
+                <strong>My Next Steps:</strong>
                 <ol>
-                    <li>Complete the GSoC tests (Easy → Medium → Hard)</li>
-                    <li>Contact the mentors with your test results</li>
-                    <li>Study the prototype code they provide</li>
-                    <li>Begin implementation!</li>
+                    <li>I complete the GSoC tests (Easy to Medium to Hard)</li>
+                    <li>I contact my mentors with my test results</li>
+                    <li>I study the prototype code they provide</li>
+                    <li>I begin implementation</li>
                 </ol>
             </div>
         </section>
@@ -828,7 +828,7 @@ allowing changing coefficients to vary by segment.</span>
     <footer>
         <p>GSoC 2026 - R Project for Statistical Computing</p>
         <p>Generalized Changepoint Regression Project Explainer</p>
-        <p style="margin-top: 1rem; font-size: 0.9rem;">Created for contributor preparation</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">Made by Atharv</p>
     </footer>
 </body>
 </html>
