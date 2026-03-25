@@ -74,8 +74,12 @@ GCR-GSoC-2026/
 │       └── test-cptreg.R        # 118 comprehensive tests (PR #17)
 │
 ├── arcpt/                       # Hard Test: Complete R package
-│   ├── R/                       # Package source code
-│   ├── tests/                   # 52 comprehensive tests
+│   ├── R/                       # Package source code (4 files)
+│   │   ├── ar_cpt.R             # AR changepoint detection
+│   │   ├── methods.R            # S3 methods for arcpt
+│   │   ├── mixed_effects_cpt.R  # Mixed effects changepoints
+│   │   └── nonparametric_cpt.R  # Spline-based changepoints
+│   ├── tests/                   # 97 comprehensive tests
 │   ├── man/                     # Documentation
 │   └── .github/workflows/       # CI/CD configuration
 │
@@ -146,27 +150,41 @@ Coverage areas:
 
 **Task:** Create an R package with AR changepoint functions, tests, and CI/CD.
 
-**Completed:** arcpt package
+**Completed:** arcpt package (v0.2.0)
 
 Repository: https://github.com/atharv-1511/arcpt
 
 Key accomplishments:
 - Created `ar_cpt()` function for AR(1)/AR(2) changepoint detection
+- Created `me_cpt()` function for mixed effects changepoint detection
+- Created `np_cpt()` function for non-parametric (spline) changepoint regression
 - Supports optional trend components
 - Implements PELT and AMOC methods
 - Multiple penalty options (MBIC, BIC, SIC, AIC, Hannan-Quinn, Manual)
 - Comprehensive input validation with informative error messages
-- S3 methods: print, summary, plot, coef, cpts.arcpt, ncpts.arcpt
-- **52 comprehensive tests** with testthat
+- Full S3 methods for all model types
+- **97 comprehensive tests** with testthat
 - GitHub Actions for R-CMD-check across multiple platforms
 - Code coverage integration with codecov
 
+**Advanced Features (Stretch Goals Implemented):**
+
+1. **Mixed Effects Changepoint Detection (`me_cpt`):**
+   - Hierarchical/grouped data support
+   - Random intercepts that stay constant
+   - Fixed effects that change at changepoints
+   - lme4-style formula syntax: `y ~ x + (1|group)`
+
+2. **Non-parametric Changepoint Detection (`np_cpt`):**
+   - B-spline and natural spline support
+   - Flexible smooth relationships per segment
+   - Prediction for new data points
+   - Multiple visualization options
+
 Test coverage includes:
-- Input validation (10+ tests)
-- AR(1) and AR(2) functionality (15+ tests)
-- All penalty and method variations (10+ tests)
-- S3 methods verification (6+ tests)
-- Edge cases and numerical stability (10+ tests)
+- AR model tests (52 tests)
+- Mixed effects tests (22 tests)
+- Non-parametric tests (23 tests)
 
 ---
 
